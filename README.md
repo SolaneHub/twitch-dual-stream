@@ -58,7 +58,7 @@ twitch-dual-stream/
 
 1. Clone this repository (or download and extract the ZIP):
    ```bash
-   git clone https://github.com/<your-username>/twitch-dual-stream.git
+   git clone https://github.com/SolaneHub/twitch-dual-stream.git
    ```
 2. Open Google Chrome and navigate to:
    ```text
