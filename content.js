@@ -106,24 +106,24 @@
       </div>
 
       <div class="tw-dual-field">
-        <label>Streamer 1 (Corrente):</label>
+        <label>Streamer 1 (Current):</label>
         <input type="text" class="tw-dual-input" id="tw-dual-stream1-input" value="${state.primaryChannel}" readonly style="opacity: 0.8;" />
       </div>
 
       <div class="tw-dual-field">
-        <label>Streamer 2 (Da affiancare):</label>
-        <input type="text" class="tw-dual-input" id="tw-dual-stream2-input" placeholder="es. blur, il_rosso, savyulte..." value="${state.secondaryChannel}" />
+        <label>Streamer 2 (Side-by-side):</label>
+        <input type="text" class="tw-dual-input" id="tw-dual-stream2-input" placeholder="e.g. shroud, xqc, tarik..." value="${state.secondaryChannel}" />
       </div>
 
       <div class="tw-dual-btn-group">
-        <button class="tw-dual-btn tw-dual-btn-primary" id="tw-dual-start-btn">Attiva Dual Stream</button>
-        <button class="tw-dual-btn tw-dual-btn-danger" id="tw-dual-stop-btn" style="display: none;">Disattiva</button>
+        <button class="tw-dual-btn tw-dual-btn-primary" id="tw-dual-start-btn">Enable Dual Stream</button>
+        <button class="tw-dual-btn tw-dual-btn-danger" id="tw-dual-stop-btn" style="display: none;">Disable</button>
       </div>
 
       <div class="tw-dual-quick-actions" id="tw-dual-actions-bar" style="display: none;">
-        <button class="tw-dual-chip-btn" id="tw-dual-mute1-btn">🔇 Muto Stream 1</button>
-        <button class="tw-dual-chip-btn" id="tw-dual-swap-btn">🔄 Inverti Stream</button>
-        <button class="tw-dual-chip-btn" id="tw-dual-fs-btn">⛶ Schermo Intero</button>
+        <button class="tw-dual-chip-btn" id="tw-dual-mute1-btn">🔇 Mute Stream 1</button>
+        <button class="tw-dual-chip-btn" id="tw-dual-swap-btn">🔄 Swap Streams</button>
+        <button class="tw-dual-chip-btn" id="tw-dual-fs-btn">⛶ Fullscreen</button>
       </div>
     `;
 
@@ -189,18 +189,18 @@
     const targetChannel = secInput ? secInput.value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '') : '';
 
     if (!targetChannel) {
-      alert('Inserisci il nome del secondo streamer!');
+      alert('Please enter the second streamer username!');
       return;
     }
 
     state.primaryChannel = detectPrimaryChannel();
     if (!state.primaryChannel) {
-      alert('Non sei su un canale Twitch valido!');
+      alert('You are not on a valid Twitch channel!');
       return;
     }
 
     if (targetChannel === state.primaryChannel.toLowerCase()) {
-      alert('Il secondo streamer non può essere lo stesso del primo!');
+      alert('The second streamer cannot be the same as the first!');
       return;
     }
 
@@ -213,7 +213,7 @@
 
     const playerContainer = getNativePlayerContainer();
     if (!playerContainer) {
-      alert('Impossibile trovare il player video di Twitch nella pagina.');
+      alert('Could not find the Twitch video player on this page.');
       return;
     }
 
@@ -322,7 +322,7 @@
       video.muted = !video.muted;
       state.isStream1Muted = video.muted;
       if (muteBtn) {
-        muteBtn.innerText = video.muted ? '🔊 Unmuto Stream 1' : '🔇 Muto Stream 1';
+        muteBtn.innerText = video.muted ? '🔊 Unmute Stream 1' : '🔇 Mute Stream 1';
       }
     }
   }
@@ -348,7 +348,7 @@
 
     if (!document.fullscreenElement) {
       playerContainer.requestFullscreen().catch((err) => {
-        console.error('Errore durante fullscreen:', err);
+        console.error('Fullscreen error:', err);
       });
     } else {
       document.exitFullscreen();
@@ -362,7 +362,7 @@
   function mountMergedChat() {
     const chatContainer = getNativeChatContainer();
     if (!chatContainer) {
-      console.warn('Pannello chat di Twitch non trovato. Impossibile sovrapporre la chat unificata.');
+      console.warn('Twitch chat panel not found. Unable to mount merged chat.');
       return;
     }
 
@@ -374,26 +374,26 @@
     mergedChat.innerHTML = `
       <div class="tw-merged-chat-header">
         <div class="tw-merged-chat-title">
-          <span>💬 Chat Unificata</span>
+          <span>💬 Merged Chat</span>
         </div>
         <div class="tw-merged-chat-tabs">
-          <button class="tw-chat-tab-btn active" data-filter="all">Tutte</button>
+          <button class="tw-chat-tab-btn active" data-filter="all">All</button>
           <button class="tw-chat-tab-btn" data-filter="stream1">${state.primaryChannel}</button>
           <button class="tw-chat-tab-btn" data-filter="stream2">${state.secondaryChannel}</button>
         </div>
       </div>
 
       <div class="tw-merged-chat-list" id="tw-merged-messages"></div>
-      <div class="tw-chat-paused-notice" id="tw-chat-paused-notice">Chat in pausa per scroll. Clicca per andare in fondo.</div>
+      <div class="tw-chat-paused-notice" id="tw-chat-paused-notice">Chat paused due to scroll. Click to jump to bottom.</div>
 
       <div class="tw-merged-chat-footer">
         <div class="tw-merged-chat-input-row">
           <select class="tw-chat-target-select" id="tw-chat-target-select">
-            <option value="stream1">A: ${state.primaryChannel}</option>
-            <option value="stream2" disabled>A: ${state.secondaryChannel} (Sola lettura)</option>
+            <option value="stream1">To: ${state.primaryChannel}</option>
+            <option value="stream2" disabled>To: ${state.secondaryChannel} (Read-only)</option>
           </select>
-          <input type="text" class="tw-merged-chat-input" id="tw-merged-input" placeholder="Invia un messaggio a ${state.primaryChannel}..." />
-          <button class="tw-merged-chat-send-btn" id="tw-merged-send-btn">Invia</button>
+          <input type="text" class="tw-merged-chat-input" id="tw-merged-input" placeholder="Send a message to ${state.primaryChannel}..." />
+          <button class="tw-merged-chat-send-btn" id="tw-merged-send-btn">Send</button>
         </div>
       </div>
     `;
@@ -547,7 +547,7 @@
         text,
       });
     } catch (e) {
-      console.error('Errore parsing messaggio chat:', e);
+      console.error('Error parsing chat message:', e);
     }
   }
 
@@ -617,7 +617,7 @@
     );
 
     if (!nativeInput) {
-      alert('Non è stato possibile interagire con l\'input della chat nativa di Twitch. Assicurati di aver effettuato il login.');
+      alert('Unable to interact with Twitch\'s native chat input. Please make sure you are logged in.');
       return;
     }
 

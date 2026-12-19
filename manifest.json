@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Twitch Dual Stream & Merged Chat",
   "version": "1.0.0",
-  "description": "Guarda due stream contemporaneamente su Twitch con layout split-screen e chat unificata.",
+  "description": "Watch two Twitch streams simultaneously with a split-screen layout and merged chat.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
