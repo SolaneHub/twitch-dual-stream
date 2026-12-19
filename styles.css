@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Twitch Dual Stream & Merged Chat - Styles
+   ========================================================================== */
+
+/* Floating Launcher / Trigger Button */
+#tw-dual-launcher-btn {
+  position: fixed;
+  top: 60px;
+  right: 360px;
+  z-index: 99999;
+  background: linear-gradient(135deg, #9146ff 0%, #772ce8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: "Roobert", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 8px rgba(145, 70, 255, 0.4);
+  transition: all 0.2s ease-in-out;
+}
+
+#tw-dual-launcher-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 12px rgba(145, 70, 255, 0.7);
+  background: linear-gradient(135deg, #a970ff 0%, #772ce8 100%);
+}
+
+#tw-dual-launcher-btn.active {
+  background: linear-gradient(135deg, #00b5ad 0%, #00827d 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 8px rgba(0, 181, 173, 0.5);
+}
+
+/* Control Panel Modal / Bar */
+#tw-dual-control-panel {
+  position: fixed;
+  top: 105px;
+  right: 360px;
+  z-index: 99999;
+  width: 320px;
+  background: #18181b;
+  border: 1px solid #303036;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  color: #efeff1;
+  font-family: "Roobert", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  animation: twDualFadeIn 0.2s ease-out;
+}
+
+#tw-dual-control-panel.show {
+  display: flex;
+}
+
+@keyframes twDualFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tw-dual-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2d2d35;
+  padding-bottom: 8px;
+}
+
+.tw-dual-panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tw-dual-close-btn {
+  background: transparent;
+  border: none;
+  color: #adadb8;
+  font-size: 16px;
+  cursor: pointer;
+}
+.tw-dual-close-btn:hover { color: #ffffff; }
+
+.tw-dual-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tw-dual-field label {
+  font-size: 12px;
+  color: #adadb8;
+  font-weight: 600;
+}
+
+.tw-dual-input {
+  background: #0e0e10;
+  border: 1px solid #3a3a44;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.tw-dual-input:focus {
+  border-color: #9146ff;
+}
+
+.tw-dual-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.tw-dual-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.tw-dual-btn-primary {
+  background: #9146ff;
+  color: #ffffff;
+}
+.tw-dual-btn-primary:hover { background: #772ce8; }
+
+.tw-dual-btn-danger {
+  background: #eb0400;
+  color: #ffffff;
+}
+.tw-dual-btn-danger:hover { background: #c20400; }
+
+.tw-dual-btn-secondary {
+  background: #2d2d35;
+  color: #efeff1;
+}
+.tw-dual-btn-secondary:hover { background: #3a3a44; }
+
+.tw-dual-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid #2d2d35;
+  padding-top: 10px;
+}
+
+.tw-dual-chip-btn {
+  background: #26262c;
+  color: #dedee3;
+  border: 1px solid #3e3e48;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tw-dual-chip-btn:hover {
+  background: #36363e;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Dual Player Container & Split Screen Layout
+   ========================================================================== */
+
+#tw-dual-split-wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #000000 !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.tw-dual-player-pane {
+  flex: 1 1 50% !important;
+  height: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #000000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.tw-dual-player-pane iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+}
+
+.tw-dual-pane-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.badge-stream1 {
+  background: rgba(145, 70, 255, 0.85);
+  color: #ffffff;
+}
+
+.badge-stream2 {
+  background: rgba(0, 181, 173, 0.85);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Merged Chat Sidebar Overlay
+   ========================================================================== */
+
+#tw-merged-chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: #18181b;
+  color: #efeff1;
+  font-family: "Roobert", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9000;
+}
+
+.tw-merged-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1f1f23;
+  border-bottom: 1px solid #2d2d35;
+}
+
+.tw-merged-chat-title {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tw-merged-chat-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tw-chat-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #adadb8;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tw-chat-tab-btn.active {
+  background: #2d2d35;
+  color: #ffffff;
+  border-color: #3e3e48;
+}
+
+/* Chat Messages List */
+.tw-merged-chat-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.tw-merged-chat-list::-webkit-scrollbar {
+  width: 6px;
+}
+.tw-merged-chat-list::-webkit-scrollbar-thumb {
+  background: #3a3a44;
+  border-radius: 3px;
+}
+.tw-merged-chat-list::-webkit-scrollbar-thumb:hover {
+  background: #50505c;
+}
+
+/* Chat Message Row */
+.tw-chat-msg {
+  padding: 3px 4px;
+  border-radius: 4px;
+  word-break: break-word;
+  transition: background 0.1s;
+}
+
+.tw-chat-msg:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tw-channel-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 6px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.tag-stream1 {
+  background: #9146ff;
+  color: #ffffff;
+}
+
+.tag-stream2 {
+  background: #00b5ad;
+  color: #ffffff;
+}
+
+.tw-chat-user {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.tw-chat-text {
+  color: #dedee3;
+}
+
+/* Chat Footer / Input Area */
+.tw-merged-chat-footer {
+  padding: 10px 12px;
+  background: #18181b;
+  border-top: 1px solid #2d2d35;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tw-merged-chat-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.tw-chat-target-select {
+  background: #0e0e10;
+  color: #ffffff;
+  border: 1px solid #3a3a44;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 4px 6px;
+  outline: none;
+}
+
+.tw-merged-chat-input {
+  flex: 1;
+  background: #0e0e10;
+  border: 1px solid #3a3a44;
+  border-radius: 4px;
+  padding: 6px 10px;
+  color: #ffffff;
+  font-size: 12px;
+  outline: none;
+}
+.tw-merged-chat-input:focus {
+  border-color: #9146ff;
+}
+
+.tw-merged-chat-send-btn {
+  background: #9146ff;
+  border: none;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tw-merged-chat-send-btn:hover {
+  background: #772ce8;
+}
+
+.tw-chat-paused-notice {
+  display: none;
+  background: rgba(145, 70, 255, 0.9);
+  color: #ffffff;
+  text-align: center;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
